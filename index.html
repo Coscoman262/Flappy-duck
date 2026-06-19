@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Duck Deluxe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Main Menu -->
+        <div id="mainMenu" class="menu active">
+            <div class="menu-content">
+                <h1 class="game-title">🦆 Flappy Duck Deluxe</h1>
+                <div class="menu-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Best Score:</span>
+                        <span id="menuBestScore" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Coins:</span>
+                        <span id="menuTotalCoins" class="stat-value">0</span>
+                    </div>
+                </div>
+                <div class="game-mode-selector">
+                    <h3>Select Game Mode:</h3>
+                    <button class="mode-btn active" data-mode="classic">Classic</button>
+                    <button class="mode-btn" data-mode="hardcore">Hardcore</button>
+                    <button class="mode-btn" data-mode="zen">Zen</button>
+                    <button class="mode-btn" data-mode="speedrun">Speed Run</button>
+                </div>
+                <div class="menu-buttons">
+                    <button id="playBtn" class="btn btn-primary">Play</button>
+                    <button id="shopBtn" class="btn btn-secondary">Shop</button>
+                    <button id="achievementsBtn" class="btn btn-secondary">Achievements</button>
+                    <button id="statsBtn" class="btn btn-secondary">Statistics</button>
+                    <button id="settingsBtn" class="btn btn-secondary">Settings</button>
+                    <button id="creditsBtn" class="btn btn-secondary">Credits</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game UI -->
+        <div id="gameUI" class="game-ui">
+            <div class="ui-top">
+                <div class="ui-left">
+                    <div class="ui-stat">
+                        <span class="stat-label">Score:</span>
+                        <span id="scoreDisplay">0</span>
+                    </div>
+                    <div class="ui-stat">
+                        <span class="stat-label">Coins:</span>
+                        <span id="coinsDisplay">0</span>
+                    </div>
+                </div>
+                <div class="ui-center">
+                    <div id="gameMode" class="mode-badge">Classic</div>
+                </div>
+                <div class="ui-right">
+                    <button id="pauseBtn" class="btn-icon">⏸</button>
+                </div>
+            </div>
+            <div id="gameMessage" class="game-message"></div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="menu">
+            <div class="menu-content">
+                <h2>Paused</h2>
+                <div class="pause-stats">
+                    <p>Score: <span id="pauseScore">0</span></p>
+                    <p>Coins: <span id="pauseCoins">0</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="resumeBtn" class="btn btn-primary">Resume</button>
+                    <button id="mainMenuBtn" class="btn btn-secondary">Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Menu -->
+        <div id="gameOverMenu" class="menu">
+            <div class="menu-content">
+                <h2>Game Over!</h2>
+                <div class="gameover-stats">
+                    <div class="stat-row">
+                        <span>Score:</span>
+                        <span id="finalScore" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Coins Collected:</span>
+                        <span id="finalCoins" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Pipes Passed:</span>
+                        <span id="finalPipes" class="stat-value">0</span>
+                    </div>
+                    <div id="newHighScore" class="new-high-score">🏆 NEW HIGH SCORE! 🏆</div>
+                </div>
+                <div class="menu-buttons">
+                    <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+                    <button id="mainMenuBtn2" class="btn btn-secondary">Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shop Menu -->
+        <div id="shopMenu" class="menu">
+            <div class="menu-content">
+                <h2>Shop</h2>
+                <div class="shop-currency">
+                    <span>Coins:</span>
+                    <span id="shopCoins" class="currency-value">0</span>
+                </div>
+                <div id="upgrades-container" class="upgrades-grid"></div>
+                <button id="backFromShopBtn" class="btn btn-secondary">Back</button>
+            </div>
+        </div>
+
+        <!-- Achievements Menu -->
+        <div id="achievementsMenu" class="menu">
+            <div class="menu-content">
+                <h2>Achievements</h2>
+                <div id="achievements-container" class="achievements-grid"></div>
+                <button id="backFromAchievementsBtn" class="btn btn-secondary">Back</button>
+            </div>
+        </div>
+
+        <!-- Statistics Menu -->
+        <div id="statsMenu" class="menu">
+            <div class="menu-content">
+                <h2>Statistics</h2>
+                <div id="stats-container" class="stats-display"></div>
+                <button id="backFromStatsBtn" class="btn btn-secondary">Back</button>
+            </div>
+        </div>
+
+        <!-- Settings Menu -->
+        <div id="settingsMenu" class="menu">
+            <div class="menu-content">
+                <h2>Settings</h2>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <label for="soundToggle">Sound Effects</label>
+                        <input type="checkbox" id="soundToggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label for="musicToggle">Music</label>
+                        <input type="checkbox" id="musicToggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label for="fullscreenToggle">Fullscreen</label>
+                        <input type="checkbox" id="fullscreenToggle">
+                    </div>
+                </div>
+                <div class="menu-buttons" style="margin-top: 20px;">
+                    <button id="resetDataBtn" class="btn btn-danger">Reset Save Data</button>
+                    <button id="backFromSettingsBtn" class="btn btn-secondary">Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Credits Menu -->
+        <div id="creditsMenu" class="menu">
+            <div class="menu-content">
+                <h2>Credits</h2>
+                <div class="credits-text">
+                    <h3>Flappy Duck Deluxe</h3>
+                    <p>A polished arcade game made with vanilla JavaScript</p>
+                    <br>
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>4 Game Modes</li>
+                        <li>8 Upgradable Systems</li>
+                        <li>8 Achievements</li>
+                        <li>6 Powerups</li>
+                        <li>Complete Save System</li>
+                    </ul>
+                    <br>
+                    <p>Built with HTML5, CSS3, and Vanilla JavaScript</p>
+                </div>
+                <button id="backFromCreditsBtn" class="btn btn-secondary">Back</button>
+            </div>
+        </div>
+
+        <!-- Missions Panel -->
+        <div id="missionsPanel" class="missions-panel">
+            <h3>Current Missions</h3>
+            <div id="missions-list" class="missions-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
